@@ -1,0 +1,44 @@
+[
+  {"order_id": "A20261201", "carrier": "顺丰速运", "tracking_no": "SF-DEMO-0001", "status": "已签收", "events": [
+    {"at_offset_days": -9, "text": "商家已发货，包裹已揽收"},
+    {"at_offset_days": -8, "text": "快件到达华东转运中心"},
+    {"at_offset_days": -7, "text": "快件正在派送中"},
+    {"at_offset_days": -6, "text": "已签收，签收人：本人"}
+  ]},
+  {"order_id": "A20261202", "carrier": "中通快递", "tracking_no": "ZT-DEMO-0002", "status": "已签收", "events": [
+    {"at_offset_days": -4, "text": "商家已发货"},
+    {"at_offset_days": -3, "text": "已签收，签收人：本人"}
+  ]},
+  {"order_id": "A20261203", "carrier": "韵达快递", "tracking_no": "YD-DEMO-0003", "status": "已签收", "events": [
+    {"at_offset_days": -3, "text": "商家已发货"},
+    {"at_offset_days": -2, "text": "已签收，签收人：本人"}
+  ]},
+  {"order_id": "A20261204", "carrier": "圆通速递", "tracking_no": "YT-DEMO-0004", "status": "已签收", "events": [
+    {"at_offset_days": -19, "text": "商家已发货"},
+    {"at_offset_days": -16, "text": "已签收"}
+  ]},
+  {"order_id": "A20261205", "carrier": "顺丰速运", "tracking_no": "SF-DEMO-0005", "status": "运输中", "events": [
+    {"at_offset_days": -2, "text": "商家已发货，包裹已揽收"},
+    {"at_offset_days": -1, "text": "快件到达华东转运中心"},
+    {"at_offset_days": 0, "text": "快件运输中，预计明天送达"}
+  ]},
+  {"order_id": "A20261206", "carrier": "待揽收", "tracking_no": "NA-DEMO-0006", "status": "待发货", "events": [
+    {"at_offset_days": -1, "text": "订单已支付，等待仓库出库"}
+  ]},
+  {"order_id": "A20261207", "carrier": "中通快递", "tracking_no": "ZT-DEMO-0007", "status": "已签收", "events": [
+    {"at_offset_days": -2, "text": "商家已发货"},
+    {"at_offset_days": -1, "text": "已签收"}
+  ]},
+  {"order_id": "A20261208", "carrier": "韵达快递", "tracking_no": "YD-DEMO-0008", "status": "已签收", "events": [
+    {"at_offset_days": -13, "text": "商家已发货"},
+    {"at_offset_days": -10, "text": "已签收"}
+  ]},
+  {"order_id": "A20261209", "carrier": "顺丰速运", "tracking_no": "SF-DEMO-0009", "status": "已签收", "events": [
+    {"at_offset_days": -1, "text": "商家已发货，包裹已揽收"},
+    {"at_offset_days": 0, "text": "已签收"}
+  ]},
+  {"order_id": "A20261210", "carrier": "顺丰速运", "tracking_no": "SF-DEMO-0010", "status": "运输中", "events": [
+    {"at_offset_days": -1, "text": "商家已发货，包裹已揽收"},
+    {"at_offset_days": 0, "text": "快件运输中"}
+  ]}
+]

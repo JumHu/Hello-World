@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>小店客服 Copilot · 演示工作台</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ============ 左侧栏 ============ -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">🛍️</div>
+        <div>
+          <div class="brand-name">小店客服 Copilot</div>
+          <div class="brand-sub">FastAPI · PostgreSQL · Redis · LangGraph</div>
+        </div>
+      </div>
+
+      <button id="btn-new-session" class="btn btn-primary btn-block">＋ 新建会话</button>
+      <div class="session-box">
+        <div class="session-label">当前会话 thread_id</div>
+        <div id="thread-id" class="session-id mono">—</div>
+      </div>
+
+      <section class="side-section">
+        <h3>常用示例</h3>
+        <div id="examples" class="example-list"></div>
+      </section>
+
+      <section class="side-section">
+        <h3>故障模拟 <span class="hint">（下一轮生效）</span></h3>
+        <label class="check-line">
+          <input type="checkbox" id="sim-verify-timeout" />
+          <span>模拟核验服务超时（VERIFY_TIMEOUT 转人工）</span>
+        </label>
+        <details class="sim-tools">
+          <summary>模拟工具短暂故障（重试耗尽后降级 / 转人工）</summary>
+          <div id="sim-tools" class="tool-checks"></div>
+        </details>
+      </section>
+
+      <section class="side-section">
+        <h3>系统状态</h3>
+        <div class="status-list">
+          <div class="status-row"><span>后端 API</span><span id="st-api" class="badge badge-muted">检查中…</span></div>
+          <div class="status-row"><span>PostgreSQL</span><span id="st-db" class="badge badge-muted">—</span></div>
+          <div class="status-row"><span>Redis 缓存</span><span id="st-cache" class="badge badge-muted">—</span></div>
+          <div class="status-row"><span>对话引擎</span><span id="st-llm" class="badge badge-muted">—</span></div>
+          <div class="status-row"><span>向量模型</span><span id="st-embed" class="badge badge-muted">—</span></div>
+          <div class="status-row">
+            <span>模型连通性</span>
+            <button id="btn-llm-check" class="btn btn-ghost btn-sm" type="button" title="向模型发一条极短测试请求（消耗 1 次极小 token 调用）">测试连接</button>
+          </div>
+          <div id="llm-check-result" class="llm-check-note"></div>
+        </div>
+      </section>
+    </aside>
+
+    <!-- ============ 中间对话区 ============ -->
+    <main class="chat-pane">
+      <header class="chat-header">
+        <div>
+          <h1>顾客对话</h1>
+          <p class="sub">售前导购 + 售后客服 · 核验 / 确认 / 异常三道闸门全程留痕</p>
+        </div>
+        <div class="chat-header-right">
+          <span id="engine-pill" class="pill">对话模型</span>
+          <label class="toggle-trace"><input type="checkbox" id="toggle-inline-trace" checked /> 消息内显示过程</label>
+        </div>
+      </header>
+
+      <div id="messages" class="messages" aria-live="polite"></div>
+
+      <!-- 待确认申请单卡片（由 JS 控制显示） -->
+      <div id="approval-wrap" class="approval-wrap hidden"></div>
+
+      <div id="error-bar" class="error-bar hidden"></div>
+
+      <footer class="composer">
+        <textarea id="input" rows="1" placeholder="输入顾客消息，Enter 发送，Shift+Enter 换行…" maxlength="2000"></textarea>
+        <button id="btn-send" class="btn btn-primary">发送</button>
+      </footer>
+    </main>
+
+    <!-- ============ 右侧面板 ============ -->
+    <aside class="right-pane">
+      <div class="tabs">
+        <button class="tab active" data-tab="trace">本轮过程</button>
+        <button class="tab" data-tab="admin">运营面板</button>
+      </div>
+      <div id="tab-trace" class="tab-panel active"></div>
+      <div id="tab-admin" class="tab-panel">
+        <div class="admin-toolbar">
+          <span class="hint">只读 · 演示环境</span>
+          <button id="btn-refresh-admin" class="btn btn-ghost btn-sm">刷新</button>
+        </div>
+        <div id="admin-content"></div>
+      </div>
+    </aside>
+  </div>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

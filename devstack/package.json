@@ -1,0 +1,9 @@
+{
+  "name": "shop-copilot-devstack",
+  "private": true,
+  "description": "本地开发栈：PGlite（PostgreSQL 协议兼容，经 pglite-socket 暴露 TCP）+ Redis 见 dev_stack.py",
+  "dependencies": {
+    "@electric-sql/pglite": "0.6.3",
+    "@electric-sql/pglite-socket": "0.3.4"
+  }
+}
